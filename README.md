@@ -1,6 +1,6 @@
 # A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction
 
-<img src="./MM_overview.png" width="700" />
+<img src="./overview.png" width="800" />
 
 Code for the paper "A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction"
 by Zhongrui Wang, Rebecca Willett, Nan Chen and Yinling Zhang.
@@ -110,14 +110,16 @@ Additional runs: `python run_da.py --method rigm_lag --seeds $SEEDS` and
 
 The experiment needs four kinds of input files in `data/enso/raw/`:
 
-| File | Content | Source |
-|---|---|---|
-| `sst.mnmean.nc` | monthly SST, variable `sst` | NOAA ERSSTv5 |
-| `ssh_obs_1981_2025.nc` | monthly sea surface height on a 2-degree grid, variable `ssh` | NCEP GODAS |
-| `cmip6_<model>_ts_1850_2014.nc` | historical SST of the tropical Pacific, variable `sst` | CMIP6 |
-| `cmip6_<model>_ssh_1850_2014.nc` | historical dynamic sea level, variable `dssh` | CMIP6 |
+| File | Content |
+|---|---|
+| `sst.mnmean.nc` | NOAA Extended Reconstructed SST v5 (ERSSTv5), monthly means on its 2-degree grid; variable `sst` in degrees C. This is the file distributed by NOAA under that name. |
+| `ssh_obs_1981_2025.nc` | NCEP GODAS monthly sea surface height (`sshg`), January 1981 to July 2025, merged into one file and interpolated to the 2-degree ERSSTv5 grid; variable `ssh` in m. |
+| `cmip6_<model>_ts_1850_2014.nc` | CMIP6 historical surface temperature (`ts`, table Amon), 1850-2014, processed with the CLIVAR [ENSO_metrics](https://github.com/CLIVAR-PRP/ENSO_metrics) package: masked over land, regridded to 1 x 1 degree, restricted to 25S-25N, 100E-60W; variable `sst` in degrees C. |
+| `cmip6_<model>_ssh_1850_2014.nc` | CMIP6 historical sea surface height (`zos`, table Omon), 1850-2014, processed with the same package on the same grid and region, with the global mean sea level removed; variable `dssh` in m. |
 
-with `<model>` = `GFDL-CM4_historical_r1i1p1f1` and `UKESM1-0-LL_historical_r1i1p1f2`.
+`<model>` is `GFDL-CM4_historical_r1i1p1f1` or `UKESM1-0-LL_historical_r1i1p1f2`. The CMIP6 output
+is available from the Earth System Grid Federation (see the references of the paper for the two
+dataset records) and is subject to the CMIP6 terms of use.
 
 ```bash
 cd enso
