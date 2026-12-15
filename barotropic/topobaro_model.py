@@ -1,3 +1,4 @@
+"""Topographic barotropic model (truth), LSTM surrogates and their trainer."""
 import numpy as np
 import torch
 import torch.nn as nn
@@ -49,7 +50,7 @@ class TopoBaroModel:
 
     def forecast(self, N, dt, U0, v_hat0, T_hat0, N_gap=10):
         """
-        Forecast using RK4 for deterministic terms + additive noise (Euler–Maruyama).
+        Forecast using RK4 for deterministic terms + additive noise (Euler-Maruyama).
         """
         K, Kx = self.K, self.Kx
         h_hat, d_U, lx, d_v = self.h_hat, self.d_U, self.lx, self.d_v
@@ -109,7 +110,7 @@ class TopoBaroModel:
             v_n += dt / 6 * (k1_v + 2 * k2_v + 2 * k3_v + k4_v)
             t_n += dt / 6 * (k1_t + 2 * k2_t + 2 * k3_t + k4_t)
 
-            # Additive noise update (Euler–Maruyama)
+            # Additive noise update (Euler-Maruyama)
             u_n += sigma_U * np.sqrt(dt) * np.random.randn()
             noise = sigma_vk[1:K + 1] / np.sqrt(2) * np.sqrt(dt) * (np.random.randn(K) + 1j * np.random.randn(K))
             v_n[1:K + 1] += noise
@@ -435,57 +436,3 @@ class AutoRegressiveLSTMModel:
             X[i], S[i] = xi, Si
 
         return X, S
-
-
-if __name__ == '__main__':
-    np.random.seed(0)
-
-    # Parameters
-    T = 2e3
-    dt = 1e-3
-    dt_obs = 0.1
-    N = int(round(T / dt))
-    N_gap = int(round(dt_obs / dt))
-    sigma_obs = 0.5
-    K = 10
-
-    # Initialize states
-    U0 = .1 * np.random.randn()
-    v_hat0 = 0.1 / np.sqrt(2) * (np.random.randn(2*K+1) + 1j * np.random.randn(2*K+1))
-    T_hat0 = 0.1 / np.sqrt(2) * (np.random.randn(2*K+1) + 1j * np.random.randn(2*K+1))
-    v_hat0[0] = 0
-    T_hat0[0] = 0
-
-    # U0 = np.tile(.1 * np.random.randn(1), Ns)
-    # v_hat0 = 0.1 / np.sqrt(2) * np.tile((np.random.randn(2*K+1) + 1j * np.random.randn(2*K+1))[None, :], (Ns, 1))
-    # T_hat0 = 0.1 / np.sqrt(2) * np.tile((np.random.randn(2*K+1) + 1j * np.random.randn(2*K+1))[None, :], (Ns, 1))
-    # v_hat0[:,0] = 0
-    # T_hat0[:,0] = 0
-
-    model = TopoBaroModel(K=K)
-    U_truth, v_hat_truth, T_hat_truth = model.forecast(N, dt,  U0, v_hat0, T_hat0, N_gap)
-
-    # get physical variables
-    X = np.linspace(0, np.pi*2, 2*K+1, endpoint=False)
-    v_truth, T_truth = model.ifft2phy(X, v_hat_truth, T_hat_truth)
-
-    # Generate observations
-    U_obs = U_truth + sigma_obs * np.random.randn(N // N_gap + 1)
-    v_obs = v_truth + sigma_obs * np.random.randn(N // N_gap + 1, 2*K+1)
-    T_obs = T_truth + sigma_obs * np.random.randn(N // N_gap + 1, 2*K+1)
-
-    # Save data
-    np.savez('../data/data_topobaro.npz',
-             U_truth=U_truth,
-             v_hat_truth=v_hat_truth,
-             T_hat_truth=T_hat_truth,
-             v_truth = v_truth,
-             T_truth = T_truth,
-             U_obs=U_obs,
-             v_obs=v_obs,
-             T_obs=T_obs,
-             N=N,
-             N_gap=N_gap,
-             dt=dt,
-             dt_obs=dt_obs,
-             sigma_obs=sigma_obs)
