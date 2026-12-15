@@ -1,5 +1,7 @@
 # A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25227830.svg)](https://doi.org/10.5281/zenodo.25227830)
+
 <img src="./overview.png" width="800" />
 
 Code for the paper "A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction"
@@ -143,6 +145,9 @@ Additional runs: `--method rigm --variant const` (one constant prior weight), `-
 (skill weights cross-validated in time) and `--generator slsqp` (unpenalized generator).
 
 ## Citation
+
+The version of the code used for the paper (v1.0.0) is archived on Zenodo:
+[doi:10.5281/zenodo.25227830](https://doi.org/10.5281/zenodo.25227830).
 
 If you use this code, please cite the paper:
 
