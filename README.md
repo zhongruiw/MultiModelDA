@@ -142,22 +142,6 @@ python figures.py                       # ENSO figures
 Additional runs: `--method rigm --variant const` (one constant prior weight), `--variant cv`
 (skill weights cross-validated in time) and `--generator slsqp` (unpenalized generator).
 
-## Reproducibility
-
-The repository contains code only. Every script fixes its random seeds, so a run of seed `k` is
-repeatable for given inputs, hardware, library versions and thread settings. The numbers of the
-paper are reproduced statistically, not digit for digit, for three reasons:
-
-- the Lorenz-63 truth behind the paper was drawn without a fixed seed, so `make_data.py` produces
-  another realization of the same system;
-- trajectories of chaotic systems and the training of neural networks depend on the hardware and
-  on library versions at the level of rounding, which grows to order one over a long run;
-- the regime labels of the barotropic experiment, and with them the regime surrogates, are rebuilt
-  from the refitted clustering.
-
-With the inputs of the paper, the means over the ten seeds agree with the reported values within
-their standard deviations.
-
 ## Citation
 
 If you use this code, please cite the paper:
