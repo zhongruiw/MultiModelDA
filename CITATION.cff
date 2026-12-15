@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "MultiModelDA: code for 'A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction'"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhongrui
+    affiliation: "Department of Mathematics, University of Wisconsin-Madison"
+  - family-names: Willett
+    given-names: Rebecca
+    affiliation: "Department of Statistics and Department of Computer Science, The University of Chicago; NSF-Simons National Institute for Theory and Mathematics in Biology"
+  - family-names: Chen
+    given-names: Nan
+    affiliation: "Department of Mathematics, University of Wisconsin-Madison"
+  - family-names: Zhang
+    given-names: Yinling
+    affiliation: "Department of Mathematics, University of Wisconsin-Madison"
+repository-code: "https://github.com/zhongruiw/MultiModelDA"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction"
+  authors:
+    - family-names: Wang
+      given-names: Zhongrui
+    - family-names: Willett
+      given-names: Rebecca
+    - family-names: Chen
+      given-names: Nan
+    - family-names: Zhang
+      given-names: Yinling
+  year: 2026

@@ -1,9 +1,10 @@
+"""Noisy Lorenz-63 models: one with fixed parameters and one with Markov regime switching."""
 import numpy as np
 
 
 class L63Model:
     """
-    Stochastic Lorenz-63 with Euler–Maruyama.
+    Stochastic Lorenz-63 system with fixed parameters (Euler-Maruyama).
     """
     def __init__(self, sigma=10.0, beta=8/3, rho=28.0,
                  sigma_x=0.0, sigma_y=0.0, sigma_z=0.0):
@@ -43,7 +44,9 @@ class L63RegimeModel:
     def __init__(self, regimes, routing_matrix, holding_parameters,
                  sigma_x=0.0, sigma_y=0.0, sigma_z=0.0):
         """
-        Initialize the Lorenz-63 model with regime switching.
+        Stochastic Lorenz-63 system whose parameters switch between regimes. The regime index
+        follows a continuous-time Markov chain with holding parameters h_r (exit rates) and a
+        routing matrix (jump probabilities).
         """
         self.regimes = regimes
         self.routing_matrix = routing_matrix
@@ -106,67 +109,3 @@ class L63RegimeModel:
         """
         regime = self.regimes[regime_index]
         return regime['sigma'], regime['beta'], regime['rho']
-
-
-if __name__ == '__main__':
-    # Parameters
-    T = 2e3
-    dt = 0.005
-    dt_obs = 0.25
-    Nt = int(round(T / dt))
-    Nt_gap = int(round(dt_obs / dt))
-    sigma_x = np.sqrt(2.0)
-    sigma_y = 1.0
-    sigma_z = 1.0
-    sigma_obs = 4
-
-    # Regime switching (Continuous-time Markov process)
-    regimes = [
-        {'sigma': 10, 'beta': 8/3, 'rho': 28},
-        {'sigma': 20, 'beta': 5,   'rho': 10},
-        {'sigma': 15, 'beta': 4,   'rho': 35}
-    ]
-    n_regimes = len(regimes)
-    routing_matrix = np.array([
-        [0, 1, 0],
-        [1, 0, 0],
-        [0.8, 0.2, 0]
-    ])
-    holding_parameters = np.array([0.1, 0.2, 0.4])
-    rate_matrix = np.zeros_like(routing_matrix)
-    for i in range(n_regimes):
-        rate_matrix[i, :] = routing_matrix[i, :] * holding_parameters[i]
-        rate_matrix[i, i] = -holding_parameters[i]
-
-    # Initialize states
-    S0 = 0 # initial regime
-    x0= 1.508870
-    y0 = -1.531271
-    z0 = 25.46091
-
-    model = L63RegimeModel(regimes, routing_matrix, holding_parameters, sigma_x, sigma_y, sigma_z)
-    x_truth, y_truth, z_truth, S = model.forecast(Nt, dt, x0, y0, z0, S0)
-
-    # Generate observations
-    x_obs = x_truth[::Nt_gap] + sigma_obs * np.random.randn(x_truth[::Nt_gap].shape[0])
-    y_obs = y_truth[::Nt_gap] + sigma_obs * np.random.randn(x_truth[::Nt_gap].shape[0])
-    z_obs = z_truth[::Nt_gap] + sigma_obs * np.random.randn(x_truth[::Nt_gap].shape[0])
-    S_obs = S[::Nt_gap]
-
-    np.savez('../data/data_L63.npz',
-             x_truth=x_truth,
-             y_truth=y_truth,
-             z_truth=z_truth,
-             S=S,
-             x_obs=x_obs,
-             y_obs=y_obs,
-             z_obs=z_obs,
-             Nt=Nt,
-             Nt_gap=Nt_gap,
-             dt=dt,
-             dt_obs=dt_obs,
-             S_obs=S_obs,
-             sigma_obs=sigma_obs,
-             sigma_x=sigma_x,
-             sigma_y=sigma_y,
-         sigma_z=sigma_z)
