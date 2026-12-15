@@ -1,7 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below."
+message: "If you use this software, please cite it using the metadata below, together with the paper named in the README."
 title: "MultiModelDA: code for 'A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction'"
+abstract: "Code of the three numerical experiments of the paper 'A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction': a noisy two-regime Lorenz-63 system, a topographic barotropic model with intermittent regime changes, and monthly assimilation and prediction of the equatorial-Pacific sea surface temperature and height anomalies with neural-network surrogates trained on CMIP6 simulations. It implements the regime-informed Gaussian-mixture ensemble Kalman filter (RIGM-EnKF) and the three filters it is compared with (single-model EnKF, standard multi-model EnKF, Gaussian-mixture EnKF), together with the scripts that generate the data, fit the fuzzy clustering, train the surrogates, and produce the tables and figures."
 type: software
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/zhongruiw/MultiModelDA"
+keywords:
+  - data assimilation
+  - multi-model ensemble
+  - ensemble Kalman filter
+  - Gaussian mixture
+  - regime switching
+  - fuzzy clustering
+  - ENSO
 authors:
   - family-names: Wang
     given-names: Zhongrui
@@ -15,18 +28,3 @@ authors:
   - family-names: Zhang
     given-names: Yinling
     affiliation: "Department of Mathematics, University of Wisconsin-Madison"
-repository-code: "https://github.com/zhongruiw/MultiModelDA"
-license: MIT
-preferred-citation:
-  type: article
-  title: "A Regime-Dependent Multi-Model Framework for Data Assimilation and Prediction"
-  authors:
-    - family-names: Wang
-      given-names: Zhongrui
-    - family-names: Willett
-      given-names: Rebecca
-    - family-names: Chen
-      given-names: Nan
-    - family-names: Zhang
-      given-names: Yinling
-  year: 2026
